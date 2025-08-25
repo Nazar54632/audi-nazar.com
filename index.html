@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audi Motors</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #000000, #ff6600);
+            color: white;
+            text-align: center;
+        }
+        header {
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff6600;
+        }
+        nav a {
+            margin: 0 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #ff6600;
+        }
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        button {
+            background: #ff6600;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 6px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #e65c00;
+        }
+        .about {
+            padding: 30px;
+            font-size: 18px;
+        }
+        #adminPanel {
+            display: none;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Audi Motors</div>
+        <nav>
+            <a href="#catalog">Каталог</a>
+            <a href="#about">О нас</a>
+            <a href="#contact">Связаться</a>
+            <a href="#" id="adminBtn">Админ</a>
+        </nav>
+    </header>
+
+    <section id="catalog" class="catalog">
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/a3/a3-sportback/my-2024/1920x1080-audi-a3.jpg" alt="Audi A3">
+            <h3>Audi A3</h3>
+            <button onclick="showSpecs('Audi A3')">Характеристики</button>
+        </div>
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/a4/a4-limousine/my-2024/1920x1080-audi-a4.jpg" alt="Audi A4">
+            <h3>Audi A4</h3>
+            <button onclick="showSpecs('Audi A4')">Характеристики</button>
+        </div>
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/q5/q5/my-2024/1920x1080-audi-q5.jpg" alt="Audi Q5">
+            <h3>Audi Q5</h3>
+            <button onclick="showSpecs('Audi Q5')">Характеристики</button>
+        </div>
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/q7/q7/my-2024/1920x1080-audi-q7.jpg" alt="Audi Q7">
+            <h3>Audi Q7</h3>
+            <button onclick="showSpecs('Audi Q7')">Характеристики</button>
+        </div>
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/rs7/rs7/my-2024/1920x1080-audi-rs7.jpg" alt="Audi RS7">
+            <h3>Audi RS7</h3>
+            <button onclick="showSpecs('Audi RS7')">Характеристики</button>
+        </div>
+        <div class="card">
+            <img src="https://www.audi.com/content/dam/gbp2/models/r8/r8-coupe/my-2024/1920x1080-audi-r8.jpg" alt="Audi R8">
+            <h3>Audi R8</h3>
+            <button onclick="showSpecs('Audi R8')">Характеристики</button>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>О нашей компании</h2>
+        <p>Мы — команда профессионалов, которая занимается продажей, подбором и обслуживанием автомобилей Audi. Лучшие цены, широкий выбор и полный спектр услуг!</p>
+    </section>
+
+    <section id="adminPanel">
+        <h2>Админ-панель</h2>
+        <div id="applications"></div>
+    </section>
+
+    <script>
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            const pass = prompt('Введите пароль:');
+            if(pass === 'adminAudi123') {
+                document.getElementById('adminPanel').style.display = 'block';
+            } else {
+                alert('Неверный пароль');
+            }
+        });
+
+        function showSpecs(model) {
+            alert(`Характеристики для ${model}:\nМощность: 250-600 л.с.\nРазгон 0-100 км/ч: 3.5-6.8 сек\nМакс. скорость: до 320 км/ч`);
+        }
+    </script>
+</body>
+</html>
